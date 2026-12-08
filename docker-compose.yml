@@ -1,0 +1,14 @@
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: storehouse
+      POSTGRES_PASSWORD: storehouse
+      POSTGRES_DB: storehouse
+    ports:
+      - "5432:5432"
+    volumes:
+      - storehouse-postgres:/var/lib/postgresql/data
+
+volumes:
+  storehouse-postgres:
