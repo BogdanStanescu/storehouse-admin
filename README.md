@@ -129,6 +129,7 @@ Create a `.env` file in the project root. It is listed in `.gitignore`.
 | `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | `@clerk/nextjs` | Optional. Set to `/sign-in` to use the app's own sign-in page instead of Clerk's hosted page |
 | `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | `@clerk/nextjs` | Optional. Set to `/sign-up` for the same reason |
 | `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | `next-cloudinary` (`components/ui/image-upload.tsx`) | Cloudinary cloud name for the upload widget |
+| `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET` | `components/ui/image-upload.tsx` | Name of an unsigned upload preset in your Cloudinary account (Settings, Upload, Upload presets) |
 | `STRIPE_API_KEY` | `lib/stripe.ts` | Stripe secret key |
 | `STRIPE_WEBHOOK_SECRET` | `app/api/webhook/route.ts` | Signing secret for verifying webhook events |
 | `FRONTEND_STORE_URL` | `app/api/[storeId]/checkout/route.ts` | Base URL of the storefront, used for the Stripe success and cancel redirects |
