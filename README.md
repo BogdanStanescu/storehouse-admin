@@ -2,6 +2,18 @@
 
 Storehouse Admin is the back office of Storehouse, a Next.js e-commerce platform for running one or more online stores: catalog management, orders, a revenue overview, and Stripe checkout. It also serves the REST API used by the companion storefront, [Storehouse Storefront](https://github.com/BogdanStanescu/storehouse-storefront).
 
+![The Storehouse Admin dashboard for a demo store called Jelly & Beans: total revenue, sales, products in stock and a monthly revenue chart](docs/dashboard.png)
+
+<details>
+<summary>Products and orders</summary>
+
+![The products table: name, archived and featured flags, price, category, size and colour](docs/products.png)
+
+![The orders table with a paid test order: products, phone, address, total and paid status](docs/orders.png)
+
+</details>
+
+
 ## Features
 
 - **Multiple stores per account.** Signed-in users create stores, switch between them from the navbar, rename them and delete them. A user with no store is prompted to create one; every dashboard page is scoped to a store the user owns.
