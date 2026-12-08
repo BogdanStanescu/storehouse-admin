@@ -1,6 +1,6 @@
-# E-commerce Admin Dashboard
+# Storehouse Admin
 
-A Next.js admin dashboard for running one or more online stores: catalog management, orders, a revenue overview, and Stripe checkout. It also serves the REST API used by the companion storefront, [ecommerce-store](https://github.com/BogdanStanescu/ecommerce-store).
+Storehouse Admin is the back office of Storehouse, a Next.js e-commerce platform for running one or more online stores: catalog management, orders, a revenue overview, and Stripe checkout. It also serves the REST API used by the companion storefront, [Storehouse Storefront](https://github.com/BogdanStanescu/ecommerce-store).
 
 ## Features
 
