@@ -63,6 +63,7 @@ export async function PATCH(
     const billboard = await prisma.billboard.update({
       where: {
         id: params.billboardId,
+        store_id: params.storeId,
       },
       data: {
         label: body.label,
@@ -106,6 +107,7 @@ export async function DELETE(
     const billboard = await prisma.billboard.delete({
       where: {
         id: params.billboardId,
+        store_id: params.storeId,
       },
     });
 

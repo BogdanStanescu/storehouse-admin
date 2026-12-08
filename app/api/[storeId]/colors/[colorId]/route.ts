@@ -63,6 +63,7 @@ export async function PATCH(
     const color = await prisma.color.update({
       where: {
         id: params.colorId,
+        store_id: params.storeId,
       },
       data: {
         name: body.name,
@@ -106,6 +107,7 @@ export async function DELETE(
     const color = await prisma.color.delete({
       where: {
         id: params.colorId,
+        store_id: params.storeId,
       },
     });
 

@@ -76,6 +76,7 @@ export async function PATCH(
     const product = await prisma.product.update({
       where: {
         id: params.productId,
+        store_id: params.storeId,
       },
       data: {
         name: body.name,
@@ -131,6 +132,7 @@ export async function DELETE(
     const product = await prisma.product.delete({
       where: {
         id: params.productId,
+        store_id: params.storeId,
       },
     });
 
