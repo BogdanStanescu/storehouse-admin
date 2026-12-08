@@ -123,6 +123,14 @@ Defined in `prisma/schema.prisma`. All IDs are UUIDs, and every model has `creat
 4. It creates a Stripe Checkout Session in `payment` mode that collects the billing address and phone number, stores the order ID in `metadata.orderId`, and sends the customer back to `{FRONTEND_STORE_URL}/cart?success=1` or `{FRONTEND_STORE_URL}/cart?canceled=1`. The session URL is returned to the storefront.
 5. When the payment completes, Stripe calls `POST /api/webhook`. The route verifies the signature with `STRIPE_WEBHOOK_SECRET`, sets the order's `is_paid`, `address` and `phone`, and sets `is_archived = true` on every product in the order so it no longer appears in the public product list.
 
+## Key decisions
+
+- **Stripe's webhook marks an order paid, not the browser.** The [checkout route](app/api/%5BstoreId%5D/checkout/route.ts) saves the order as unpaid and opens a Stripe Checkout Session. Only a `checkout.session.completed` event whose signature checks out in the [webhook route](app/api/webhook/route.ts) marks it paid and archives the sold products. The tradeoff is one webhook secret per environment; in return, a closed tab or a hand-made redirect can't mark an order paid.
+- **Every write checks who owns the store.** `middleware.ts` only proves someone is signed in. Each write handler, for example [products](app/api/%5BstoreId%5D/products/route.ts), also loads the store by its ID and the Clerk user's ID and answers 404 when they don't match. That costs one extra query per write, and one user can't change another user's store.
+- **One product validation for create and update.** [`lib/product-body.ts`](lib/product-body.ts) names the first missing field, and both product routes use it, so the two can't drift apart. It's tested on its own in [`tests/product-body.test.ts`](tests/product-body.test.ts).
+- **Relations enforced by Prisma (`relationMode = "prisma"`).** The database has no foreign keys; Prisma checks relations in code. That's why deleting a store with products still attached fails instead of cascading (see [Notes and limitations](#notes-and-limitations)).
+- **Tests mock Prisma, Clerk and Stripe.** CI runs with no database, account or secret, so every push is checked. The tradeoff: the tests cover each handler's logic, not real queries against PostgreSQL.
+
 ## Getting started
 
 ### Prerequisites
