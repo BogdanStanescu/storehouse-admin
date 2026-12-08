@@ -10,9 +10,9 @@ import Footer from "@/components/footer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "E-Commerce Admin Dashboard",
+  title: "Storehouse Admin",
   description:
-    "Boost your e-commerce control with our sleek admin dashboard. Effortlessly manage orders, track performance, and elevate your business. Simplify, streamline, succeed.",
+    "Manage stores, catalogue and orders for the Storehouse storefront.",
 };
 
 export default function RootLayout({

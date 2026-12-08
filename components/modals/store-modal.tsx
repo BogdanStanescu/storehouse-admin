@@ -80,7 +80,7 @@ export const StoreModal = () => {
                     <Input
                       {...field}
                       disabled={isLoading}
-                      placeholder="E-Commerce"
+                      placeholder="My store"
                       autoComplete="off"
                     />
                   </FormControl>
