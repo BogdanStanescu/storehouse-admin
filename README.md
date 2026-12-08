@@ -170,7 +170,6 @@ The storefront needs the API base URL of a store, `http://localhost:3000/api/{st
 
 ## Notes and limitations
 
-- **Public routes are hardcoded.** `publicRoutes` in `middleware.ts` lists `/api/webhook` and API paths for one specific store ID and a few specific record IDs. Requests to read endpoints of any other store, or other records, go through Clerk's auth check. To serve your own store to a storefront, add its paths (or a matching pattern) to `publicRoutes`. Clerk middleware also runs with `debug: true`.
 - **CORS headers** are set only on the checkout route.
 - **Prices are whole numbers.** `Product.price` is an integer, the currency is fixed to USD in the checkout route and in the dashboard's formatter, and every product is sold with quantity 1.
 - **Revenue chart groups by month only.** Orders are bucketed by calendar month without the year, so orders from the same month of different years are added together. Revenue figures are the sum of product prices in paid orders.
