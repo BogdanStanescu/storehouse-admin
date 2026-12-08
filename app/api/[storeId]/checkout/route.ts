@@ -66,6 +66,7 @@ export async function POST(
   const session = await stripe.checkout.sessions.create({
     line_items,
     mode: "payment",
+    locale: "en",
     billing_address_collection: "required",
     phone_number_collection: {
       enabled: true,
