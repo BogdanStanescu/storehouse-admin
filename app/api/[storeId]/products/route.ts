@@ -8,7 +8,7 @@ type Body = {
   categoryId: string;
   colorId: string;
   sizeId: string;
-  images: string[];
+  images: { url: string }[];
   isFeatured: boolean;
   isArchived: boolean;
 };
@@ -57,9 +57,7 @@ export async function POST(
         images: {
           createMany: {
             data: [
-              ...body.images.map((image) => ({
-                url: image,
-              })),
+              ...body.images.map(({ url }) => ({ url })),
             ],
           },
         },
