@@ -174,6 +174,5 @@ The storefront needs the API base URL of a store, `http://localhost:3000/api/{st
 - **Prices are whole numbers.** `Product.price` is an integer, the currency is fixed to USD in the checkout route and in the dashboard's formatter, and every product is sold with quantity 1.
 - **Revenue chart groups by month only.** Orders are bucketed by calendar month without the year, so orders from the same month of different years are added together. Revenue figures are the sum of product prices in paid orders.
 - **Deleting a store** fails while it still has related records. Only `Image` has a cascading delete; the settings page asks the user to remove products and categories first.
-- **Case-sensitive imports.** `components/store-switcher.tsx` imports `@/components/ui/Popover`, `Button` and `Command`, but the files are lowercase. This resolves on case-insensitive file systems (the macOS and Windows defaults) and fails on case-sensitive ones, such as most Linux build machines.
 - **No tests or CI.** The repository has no test suite and no CI configuration.
 - **MySQL only.** The Prisma datasource provider is `mysql`.
