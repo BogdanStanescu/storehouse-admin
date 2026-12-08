@@ -1,6 +1,6 @@
 # Storehouse Admin
 
-Storehouse Admin is the back office of Storehouse, a Next.js e-commerce platform for running one or more online stores: catalog management, orders, a revenue overview, and Stripe checkout. It also serves the REST API used by the companion storefront, [Storehouse Storefront](https://github.com/BogdanStanescu/ecommerce-store).
+Storehouse Admin is the back office of Storehouse, a Next.js e-commerce platform for running one or more online stores: catalog management, orders, a revenue overview, and Stripe checkout. It also serves the REST API used by the companion storefront, [Storehouse Storefront](https://github.com/BogdanStanescu/storehouse-storefront).
 
 ## Features
 
@@ -24,15 +24,15 @@ flowchart LR
     admin --> dash[Admin dashboard<br/>Next.js]
     clerk -.->|session| dash
     dash -->|upload widget| cloud[Cloudinary]
-    dash <-->|Prisma| db[(MySQL)]
-    store[Storefront<br/>ecommerce-store] -->|GET /api/storeId/...| dash
+    dash <-->|Prisma| db[(PostgreSQL)]
+    store[Storefront<br/>storehouse-storefront] -->|GET /api/storeId/...| dash
     store -->|POST /api/storeId/checkout| dash
     dash -->|create Checkout Session| stripe[Stripe]
     stripe -->|checkout.session.completed| hook["/api/webhook"]
     hook -->|order marked paid,<br/>products archived| db
 ```
 
-Pages live under `app/(dashboard)/[storeId]/(routes)`. They are server components that read from MySQL with Prisma and pass data to client components for tables and forms. Forms send changes to the route handlers in `app/api` with axios. The overview figures are computed in `actions/`.
+Pages live under `app/(dashboard)/[storeId]/(routes)`. They are server components that read from PostgreSQL with Prisma and pass data to client components for tables and forms. Forms send changes to the route handlers in `app/api` with axios. The overview figures are computed in `actions/`.
 
 Authentication uses Clerk. `middleware.ts` runs Clerk's `authMiddleware` on every route, and the dashboard layouts check that the signed-in user owns the store in the URL. The write endpoints under `/api/{storeId}` check the Clerk user and confirm the store belongs to that user before changing anything.
 
@@ -42,7 +42,7 @@ Authentication uses Clerk. `middleware.ts` runs Clerk's `authMiddleware` on ever
 | --- | --- |
 | Framework | Next.js 14 (App Router), React 18, TypeScript |
 | Auth | Clerk (`@clerk/nextjs` 4) |
-| Database | MySQL through Prisma 5 (`relationMode = "prisma"`) |
+| Database | PostgreSQL through Prisma 5 (`relationMode = "prisma"`) |
 | Payments | Stripe (`stripe` 14, API version `2023-10-16`) |
 | Images | Cloudinary upload widget (`next-cloudinary`), rendered with `next/image` |
 | UI | Tailwind CSS, shadcn/ui, Radix UI, lucide-react, cmdk |
@@ -112,7 +112,7 @@ Defined in `prisma/schema.prisma`. All IDs are UUIDs, and every model has `creat
 ### Prerequisites
 
 - Node.js 18.17 or later (required by Next.js 14) and npm
-- A MySQL database
+- A PostgreSQL database. The included `docker-compose.yml` starts one locally: `docker compose up -d`
 - A Clerk application
 - A Stripe account (test mode works) and, for local webhooks, the [Stripe CLI](https://stripe.com/docs/stripe-cli)
 - A Cloudinary account with an unsigned upload preset
@@ -123,7 +123,7 @@ Create a `.env` file in the project root. It is listed in `.gitignore`.
 
 | Variable | Used by | Purpose |
 | --- | --- | --- |
-| `DATABASE_URL` | `prisma/schema.prisma` | MySQL connection string |
+| `DATABASE_URL` | `prisma/schema.prisma` | PostgreSQL connection string, e.g. `postgresql://storehouse:storehouse@localhost:5432/storehouse` with the included `docker-compose.yml` |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `@clerk/nextjs` (`ClerkProvider` in `app/layout.tsx`, `middleware.ts`) | Clerk publishable key |
 | `CLERK_SECRET_KEY` | `@clerk/nextjs` | Clerk secret key |
 | `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | `@clerk/nextjs` | Optional. Set to `/sign-in` to use the app's own sign-in page instead of Clerk's hosted page |
@@ -175,4 +175,3 @@ The storefront needs the API base URL of a store, `http://localhost:3000/api/{st
 - **Revenue chart groups by month only.** Orders are bucketed by calendar month without the year, so orders from the same month of different years are added together. Revenue figures are the sum of product prices in paid orders.
 - **Deleting a store** fails while it still has related records. Only `Image` has a cascading delete; the settings page asks the user to remove products and categories first.
 - **No tests or CI.** The repository has no test suite and no CI configuration.
-- **MySQL only.** The Prisma datasource provider is `mysql`.
