@@ -2,6 +2,8 @@
 
 Storehouse Admin is the back office of Storehouse, a Next.js e-commerce platform for running one or more online stores: catalog management, orders, a revenue overview, and Stripe checkout. It also serves the REST API used by the companion storefront, [Storehouse Storefront](https://github.com/BogdanStanescu/storehouse-storefront).
 
+**Live demo:** the admin runs at [storehouse-admin-gules.vercel.app](https://storehouse-admin-gules.vercel.app) (sign up to get your own empty store) and its storefront at [storehouse-storefront.vercel.app](https://storehouse-storefront.vercel.app). Payments use Stripe test mode: check out with the card `4242 4242 4242 4242`, any future expiry date and any CVC.
+
 ![The Storehouse Admin dashboard for a demo store called Jelly & Beans: total revenue, sales, products in stock and a monthly revenue chart](docs/dashboard.png)
 
 <details>
