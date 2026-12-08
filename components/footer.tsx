@@ -5,10 +5,11 @@ const Footer = () => {
     <footer className="w-full bg-white border-t absolute bottom-0">
       <div className="mx-auto py-10">
         <p className="text-center text-xs text-black">
-          &copy; 2023 Storehouse. Built by{" "}
+          Crafted with ❤️ by{" "}
           <a
             href="https://www.linkedin.com/in/bogdanstanescu/"
             target="_blank"
+            rel="noreferrer"
             className="underline font-bold text-blue-950"
           >
             Bogdan Stanescu
