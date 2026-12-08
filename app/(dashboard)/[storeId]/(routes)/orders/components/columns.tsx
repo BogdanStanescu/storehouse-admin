@@ -23,7 +23,7 @@ export const columns: ColumnDef<OrdersColumn>[] = [
   },
   {
     accessorKey: "address",
-    header: "address",
+    header: "Address",
   },
   {
     accessorKey: "totalPrice",
