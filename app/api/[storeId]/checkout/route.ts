@@ -17,19 +17,32 @@ export async function POST(
   req: Request,
   { params }: { params: { storeId: string } }
 ) {
-  const { productIds } = await req.json();
+  const { productIds }: { productIds?: string[] } = await req.json();
 
-  if (!productIds) {
-    return new NextResponse("Missing productIds", { status: 400 });
+  if (!productIds?.length) {
+    return new NextResponse("Missing productIds", {
+      status: 400,
+      headers: corsHeaders,
+    });
   }
 
+  // Only this store's products that are still for sale can be bought.
   const products = await prisma.product.findMany({
     where: {
       id: {
         in: productIds,
       },
+      store_id: params.storeId,
+      is_archived: false,
     },
   });
+
+  if (!products.length) {
+    return new NextResponse("None of these products are available", {
+      status: 400,
+      headers: corsHeaders,
+    });
+  }
 
   const line_items: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
 
@@ -52,7 +65,7 @@ export async function POST(
       store_id: params.storeId,
       is_paid: false,
       items: {
-        create: productIds.map((id: string) => ({
+        create: products.map(({ id }) => ({
           product: {
             connect: {
               id,

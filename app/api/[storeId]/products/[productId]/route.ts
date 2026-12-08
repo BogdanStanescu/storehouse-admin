@@ -1,17 +1,11 @@
 import prisma from "@/lib/prisma";
 import { auth } from "@clerk/nextjs";
 import { NextResponse } from "next/server";
-
-type Body = {
-  name: string;
-  price: string;
-  categoryId: string;
-  colorId: string;
-  sizeId: string;
-  images: string[];
-  isFeatured: boolean;
-  isArchived: boolean;
-};
+import {
+  findMissingProductField,
+  isCompleteProductBody,
+  type ProductBody,
+} from "@/lib/product-body";
 
 export async function GET(
   _req: Request,
@@ -48,18 +42,16 @@ export async function PATCH(
   try {
     const { userId } = auth();
 
-    const body: Body = await req.json();
-
-    Object.entries(body).forEach(([key, value]) => {
-      if (key === "isFeatured" || key === "isArchived") return;
-
-      if (!value) {
-        return new NextResponse(`${key} is required`, { status: 400 });
-      }
-    });
+    const body: Partial<ProductBody> = await req.json();
 
     if (!userId) {
       return new NextResponse("Unauthorized", { status: 401 });
+    }
+
+    if (!isCompleteProductBody(body)) {
+      return new NextResponse(`${findMissingProductField(body)} is required`, {
+        status: 400,
+      });
     }
 
     const store = await prisma.store.findUnique({
@@ -90,7 +82,7 @@ export async function PATCH(
           deleteMany: {},
           createMany: {
             // @ts-ignore
-            data: [...body.images.map((image: { url: string }) => image)],
+            data: [...body.images.map(({ url }) => ({ url }))],
           },
         },
       },

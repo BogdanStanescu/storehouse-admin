@@ -1,5 +1,7 @@
 # Storehouse Admin
 
+[![CI](https://github.com/BogdanStanescu/storehouse-admin/actions/workflows/ci.yml/badge.svg)](https://github.com/BogdanStanescu/storehouse-admin/actions/workflows/ci.yml)
+
 Storehouse Admin is the back office of Storehouse, a Next.js e-commerce platform for running one or more online stores: catalog management, orders, a revenue overview, and Stripe checkout. It also serves the REST API used by the companion storefront, [Storehouse Storefront](https://github.com/BogdanStanescu/storehouse-storefront).
 
 **Live demo:** the admin runs at [storehouse-admin-gules.vercel.app](https://storehouse-admin-gules.vercel.app) (sign up to get your own empty store) and its storefront at [storehouse-storefront.vercel.app](https://storehouse-storefront.vercel.app). Payments use Stripe test mode: check out with the card `4242 4242 4242 4242`, any future expiry date and any CVC.
@@ -165,7 +167,7 @@ npm run dev
 
 The dashboard runs at http://localhost:3000. After signing in you are asked to create your first store.
 
-Other scripts: `npm run build`, `npm run start`, `npm run lint`.
+Other scripts: `npm run build`, `npm run start`, `npm run lint`, `npm run typecheck`, `npm test`.
 
 ### Stripe webhooks in development
 
@@ -182,10 +184,27 @@ stripe listen --forward-to localhost:3000/api/webhook
 
 The storefront needs the API base URL of a store, `http://localhost:3000/api/{storeId}`. The settings page shows it under the label `NEXT_PUBLIC_API_URL`. Set `FRONTEND_STORE_URL` in this project to the storefront's URL so Stripe redirects customers back to it.
 
+## Tests and CI
+
+```bash
+npm test
+```
+
+31 tests in 5 files, run by Vitest in Node. They live in [`tests/`](tests) and need no database, Clerk or Stripe account: Prisma, Clerk's `auth()`, the Stripe client and `next/headers` are replaced with mocks.
+
+| Suite | What it checks |
+| --- | --- |
+| [`tests/api/products.test.ts`](tests/api/products.test.ts) | Creating a product: 401 when signed out, 400 naming the first missing field, 404 for a store the user does not own, and the stored data (whole-number price, image URLs only). Listing: only products for sale, newest first, filtered by category, colour, size and the featured flag |
+| [`tests/api/checkout.test.ts`](tests/api/checkout.test.ts) | An empty cart is refused; only this store's products that are not archived can be bought; the unpaid order holds the products that were found; the Stripe Checkout session is priced in cents, returns to the storefront and carries the order ID; CORS headers on every answer |
+| [`tests/api/webhook.test.ts`](tests/api/webhook.test.ts) | The raw body is verified against the Stripe signature and webhook secret; a bad signature is refused with 400; a completed checkout marks the order paid with the address and phone and archives the sold products; other events are ignored |
+| [`tests/actions.test.ts`](tests/actions.test.ts) | Dashboard figures: revenue from paid orders only, revenue per month with all twelve months, paid orders as sales, products not archived as stock |
+| [`tests/product-body.test.ts`](tests/product-body.test.ts) | The product validation shared by the create and update routes in [`lib/product-body.ts`](lib/product-body.ts) |
+
+**CI.** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push to `main` and on pull requests: `npm ci`, `npm run lint`, `npm run typecheck` and `npm test` on Node 22. It uses no secrets.
+
 ## Notes and limitations
 
 - **CORS headers** are set only on the checkout route.
 - **Prices are whole numbers.** `Product.price` is an integer, the currency is fixed to USD in the checkout route and in the dashboard's formatter, and every product is sold with quantity 1.
 - **Revenue chart groups by month only.** Orders are bucketed by calendar month without the year, so orders from the same month of different years are added together. Revenue figures are the sum of product prices in paid orders.
 - **Deleting a store** fails while it still has related records. Only `Image` has a cascading delete; the settings page asks the user to remove products and categories first.
-- **No tests or CI.** The repository has no test suite and no CI configuration.
