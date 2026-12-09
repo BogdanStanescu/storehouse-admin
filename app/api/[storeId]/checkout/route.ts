@@ -15,7 +15,7 @@ export async function OPTIONS() {
 
 export async function POST(
   req: Request,
-  { params }: { params: { storeId: string } }
+  { params }: { params: { storeId: string } },
 ) {
   const { productIds }: { productIds?: string[] } = await req.json();
 

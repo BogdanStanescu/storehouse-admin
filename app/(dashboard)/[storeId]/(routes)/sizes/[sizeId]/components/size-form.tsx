@@ -56,7 +56,7 @@ const SizeForm = ({ size }: ISizeFormProps) => {
       if (size) {
         await axios.patch(
           `/api/${params.storeId}/sizes/${params.sizeId}`,
-          data
+          data,
         );
       } else {
         const request = await axios.post(`/api/${params.storeId}/sizes`, data);

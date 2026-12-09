@@ -9,7 +9,7 @@ import {
 
 export async function GET(
   _req: Request,
-  { params }: { params: { productId: string } }
+  { params }: { params: { productId: string } },
 ) {
   try {
     if (!params.productId) {
@@ -37,7 +37,7 @@ export async function GET(
 
 export async function PATCH(
   req: Request,
-  { params }: { params: { storeId: string; productId: string } }
+  { params }: { params: { storeId: string; productId: string } },
 ) {
   try {
     const { userId } = auth();
@@ -97,7 +97,7 @@ export async function PATCH(
 
 export async function DELETE(
   _req: Request,
-  { params }: { params: { storeId: string; productId: string } }
+  { params }: { params: { storeId: string; productId: string } },
 ) {
   try {
     const { userId } = auth();

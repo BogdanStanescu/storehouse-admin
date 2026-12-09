@@ -18,7 +18,7 @@ const product = {
 describe("findMissingProductField", () => {
   it("accepts a complete product, even when it is not featured or archived", () => {
     expect(
-      findMissingProductField({ ...product, isFeatured: false })
+      findMissingProductField({ ...product, isFeatured: false }),
     ).toBeUndefined();
     expect(isCompleteProductBody(product)).toBe(true);
   });
@@ -27,13 +27,13 @@ describe("findMissingProductField", () => {
     "names %s when it is empty",
     (field) => {
       expect(findMissingProductField({ ...product, [field]: "" })).toBe(field);
-    }
+    },
   );
 
   it("asks for images when there are none", () => {
     expect(findMissingProductField({ ...product, images: [] })).toBe("images");
     expect(isCompleteProductBody({ ...product, images: undefined })).toBe(
-      false
+      false,
     );
   });
 });

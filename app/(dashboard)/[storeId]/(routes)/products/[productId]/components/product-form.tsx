@@ -95,7 +95,7 @@ const ProductForm = ({
       if (product) {
         const request = await axios.patch(
           `/api/${params.storeId}/products/${params.productId}`,
-          data
+          data,
         );
 
         if (request.status === 200) {
@@ -106,7 +106,7 @@ const ProductForm = ({
       } else {
         const request = await axios.post(
           `/api/${params.storeId}/products`,
-          data
+          data,
         );
 
         if (request.status === 200) {
@@ -126,7 +126,7 @@ const ProductForm = ({
     try {
       setIsLoading(true);
       const request = await axios.delete(
-        `/api/${params.storeId}/products/${params.productId}`
+        `/api/${params.storeId}/products/${params.productId}`,
       );
 
       if (request.status === 200) {
@@ -136,7 +136,7 @@ const ProductForm = ({
       }
     } catch (error: any) {
       toast.error(
-        "Make sure you removed all categories using this product first."
+        "Make sure you removed all categories using this product first.",
       );
     } finally {
       setIsLoading(false);

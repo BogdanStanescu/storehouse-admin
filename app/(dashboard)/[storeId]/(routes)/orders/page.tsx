@@ -34,7 +34,7 @@ const Orders = async ({
     address: order.address,
     products: order.items.map((item) => item.product.name).join(", "),
     totalPrice: formatter.format(
-      order.items.reduce((total, item) => total + item.product.price, 0)
+      order.items.reduce((total, item) => total + item.product.price, 0),
     ),
     createdAt: format(order.created_at, "MMMM do, yyyy"),
     isPaid: order.is_paid,

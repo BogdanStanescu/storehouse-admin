@@ -25,7 +25,7 @@ const checkout = (body: object) =>
       method: "POST",
       body: JSON.stringify(body),
     }),
-    params
+    params,
   );
 
 describe("POST /api/[storeId]/checkout", () => {
@@ -47,7 +47,7 @@ describe("POST /api/[storeId]/checkout", () => {
       expect(response.status).toBe(400);
       expect(response.headers.get("Access-Control-Allow-Origin")).toBe("*");
       expect(productFindMany).not.toHaveBeenCalled();
-    }
+    },
   );
 
   it("only sells products of this store that are not archived", async () => {
@@ -120,7 +120,7 @@ describe("POST /api/[storeId]/checkout", () => {
         success_url: "https://store.test/cart?success=1",
         cancel_url: "https://store.test/cart?canceled=1",
         metadata: { orderId: "order-1" },
-      })
+      }),
     );
   });
 });
@@ -130,7 +130,7 @@ describe("OPTIONS /api/[storeId]/checkout", () => {
     const response = await OPTIONS();
 
     expect(response.headers.get("Access-Control-Allow-Methods")).toContain(
-      "POST"
+      "POST",
     );
   });
 });

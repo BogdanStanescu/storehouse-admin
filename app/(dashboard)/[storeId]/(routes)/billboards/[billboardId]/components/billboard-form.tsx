@@ -57,12 +57,12 @@ const BillboardForm = ({ billboard }: IBillboardForm) => {
       if (billboard) {
         await axios.patch(
           `/api/${params.storeId}/billboards/${params.billboardId}`,
-          data
+          data,
         );
       } else {
         const request = await axios.post(
           `/api/${params.storeId}/billboards`,
-          data
+          data,
         );
 
         if (request.status === 200) {
@@ -82,7 +82,7 @@ const BillboardForm = ({ billboard }: IBillboardForm) => {
     try {
       setIsLoading(true);
       const request = await axios.delete(
-        `/api/${params.storeId}/billboards/${params.billboardId}`
+        `/api/${params.storeId}/billboards/${params.billboardId}`,
       );
 
       if (request.status === 200) {
@@ -92,7 +92,7 @@ const BillboardForm = ({ billboard }: IBillboardForm) => {
       }
     } catch (error: any) {
       toast.error(
-        "Make sure you removed all categories using this billboard first."
+        "Make sure you removed all categories using this billboard first.",
       );
     } finally {
       setIsLoading(false);

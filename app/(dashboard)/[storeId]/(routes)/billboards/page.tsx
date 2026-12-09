@@ -25,7 +25,7 @@ const Billboards = async ({
       id: billboard.id,
       label: billboard.label,
       createdAt: format(billboard.created_at, "MMMM do, yyyy"),
-    })
+    }),
   );
 
   return (

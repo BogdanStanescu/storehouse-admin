@@ -23,16 +23,21 @@ describe("GET /api/[storeId]/categories/[categoryId]", () => {
         name: "Evening",
         billboard_id: billboard.id,
         ...(include?.billboard && { billboard }),
-      })
+      }),
     );
   });
 
   it("includes the billboard, so the storefront can show the category cover", async () => {
-    const response = await GET(new Request("http://localhost/api/store-1/categories/category-1"), {
-      params: { categoryId: "category-1" },
-    });
+    const response = await GET(
+      new Request("http://localhost/api/store-1/categories/category-1"),
+      {
+        params: { categoryId: "category-1" },
+      },
+    );
 
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ billboard: { image_url: billboard.image_url } });
+    expect(await response.json()).toMatchObject({
+      billboard: { image_url: billboard.image_url },
+    });
   });
 });

@@ -42,7 +42,7 @@ const CellAction = ({ data }: ICellActionProps) => {
       toast.success("Product deleted successfully.");
     } catch (error: any) {
       toast.error(
-        "Make sure you removed all categories using this product first."
+        "Make sure you removed all categories using this product first.",
       );
     } finally {
       setIsLoading(false);

@@ -69,12 +69,12 @@ const CategoryForm = ({ billboards, category }: ICategoryForm) => {
       if (category) {
         await axios.patch(
           `/api/${params.storeId}/categories/${params.categoryId}`,
-          data
+          data,
         );
       } else {
         const request = await axios.post(
           `/api/${params.storeId}/categories`,
-          data
+          data,
         );
 
         if (request.status === 200) {
@@ -94,14 +94,14 @@ const CategoryForm = ({ billboards, category }: ICategoryForm) => {
     try {
       setIsLoading(true);
       await axios.delete(
-        `/api/${params.storeId}/categories/${params.categoryId}`
+        `/api/${params.storeId}/categories/${params.categoryId}`,
       );
       router.refresh();
       router.push(`/${params.storeId}/categories`);
       toast.success("Category deleted successfully.");
     } catch (error: any) {
       toast.error(
-        "Make sure you removed all products using this category first."
+        "Make sure you removed all products using this category first.",
       );
     } finally {
       setIsLoading(false);

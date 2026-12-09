@@ -60,7 +60,7 @@ const ColorForm = ({ color }: IColorFormProps) => {
       if (color) {
         await axios.patch(
           `/api/${params.storeId}/colors/${params.colorId}`,
-          data
+          data,
         );
       } else {
         const request = await axios.post(`/api/${params.storeId}/colors`, data);
@@ -82,7 +82,7 @@ const ColorForm = ({ color }: IColorFormProps) => {
     try {
       setIsLoading(true);
       const request = await axios.delete(
-        `/api/${params.storeId}/colors/${params.colorId}`
+        `/api/${params.storeId}/colors/${params.colorId}`,
       );
 
       if (request.status === 200) {

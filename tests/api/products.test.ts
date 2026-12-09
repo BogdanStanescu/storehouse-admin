@@ -7,7 +7,7 @@ const { auth, productCreate, productFindMany, storeFindUnique } = vi.hoisted(
     productCreate: vi.fn(),
     productFindMany: vi.fn(),
     storeFindUnique: vi.fn(),
-  })
+  }),
 );
 
 vi.mock("@clerk/nextjs", () => ({ auth }));
@@ -37,7 +37,7 @@ const post = (body: object) =>
       method: "POST",
       body: JSON.stringify(body),
     }),
-    params
+    params,
   );
 
 describe("POST /api/[storeId]/products", () => {
@@ -60,13 +60,16 @@ describe("POST /api/[storeId]/products", () => {
     ["name", { ...product, name: "" }],
     ["price", { ...product, price: "" }],
     ["images", { ...product, images: [] }],
-  ])("answers 400 without creating anything when %s is missing", async (field, body) => {
-    const response = await post(body);
+  ])(
+    "answers 400 without creating anything when %s is missing",
+    async (field, body) => {
+      const response = await post(body);
 
-    expect(response.status).toBe(400);
-    await expect(response.text()).resolves.toBe(`${field} is required`);
-    expect(productCreate).not.toHaveBeenCalled();
-  });
+      expect(response.status).toBe(400);
+      await expect(response.text()).resolves.toBe(`${field} is required`);
+      expect(productCreate).not.toHaveBeenCalled();
+    },
+  );
 
   it("answers 404 when the store does not belong to the signed-in user", async () => {
     storeFindUnique.mockResolvedValue(null);
@@ -147,7 +150,7 @@ describe("GET /api/[storeId]/products", () => {
           is_featured: true,
           is_archived: false,
         },
-      })
+      }),
     );
   });
 });

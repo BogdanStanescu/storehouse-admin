@@ -9,7 +9,7 @@ import {
 
 export async function POST(
   req: Request,
-  { params }: { params: { storeId: string } }
+  { params }: { params: { storeId: string } },
 ) {
   try {
     const { userId } = auth();
@@ -48,9 +48,7 @@ export async function POST(
         store_id: params.storeId,
         images: {
           createMany: {
-            data: [
-              ...body.images.map(({ url }) => ({ url })),
-            ],
+            data: [...body.images.map(({ url }) => ({ url }))],
           },
         },
       },
@@ -65,7 +63,7 @@ export async function POST(
 
 export async function GET(
   req: Request,
-  { params }: { params: { storeId: string } }
+  { params }: { params: { storeId: string } },
 ) {
   try {
     const { searchParams } = new URL(req.url);

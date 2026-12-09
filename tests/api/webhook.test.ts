@@ -43,7 +43,7 @@ const deliver = () =>
     new Request("http://localhost/api/webhook", {
       method: "POST",
       body: "raw-event",
-    })
+    }),
   );
 
 describe("POST /api/webhook", () => {
@@ -61,7 +61,7 @@ describe("POST /api/webhook", () => {
     expect(constructEvent).toHaveBeenCalledWith(
       "raw-event",
       "t=1,v1=signature",
-      "whsec_test"
+      "whsec_test",
     );
   });
 
@@ -102,7 +102,10 @@ describe("POST /api/webhook", () => {
   });
 
   it("ignores other event types", async () => {
-    constructEvent.mockReturnValue({ ...completedCheckout, type: "charge.refunded" });
+    constructEvent.mockReturnValue({
+      ...completedCheckout,
+      type: "charge.refunded",
+    });
 
     const response = await deliver();
 

@@ -61,7 +61,7 @@ const MainNav = ({ className }: React.HTMLAttributes<HTMLElement>) => {
             "text-sm font-medium transition-colors hover:text-primary",
             route.active
               ? "text-black dark:text-white"
-              : "text-muted-foreground"
+              : "text-muted-foreground",
           )}
           href={route.href}
         >

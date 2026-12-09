@@ -67,51 +67,51 @@ Clerk handles sign-in. `middleware.ts` runs Clerk's `authMiddleware` on every ro
 
 ### Stack
 
-| Area | Library |
-| --- | --- |
-| Framework | Next.js 14 (App Router), React 18, TypeScript |
-| Auth | Clerk (`@clerk/nextjs` 4) |
-| Database | PostgreSQL through Prisma 5 (`relationMode = "prisma"`) |
-| Payments | Stripe (`stripe` 14, API version `2023-10-16`) |
-| Images | Cloudinary upload widget (`next-cloudinary`), rendered with `next/image` |
-| UI | Tailwind CSS, shadcn/ui, Radix UI, lucide-react, cmdk |
-| Forms | react-hook-form with zod |
-| Tables | TanStack Table |
-| Client state | Zustand (create-store modal) |
-| Charts | Recharts |
-| Other | axios, date-fns, react-toastify |
+| Area         | Library                                                                  |
+| ------------ | ------------------------------------------------------------------------ |
+| Framework    | Next.js 14 (App Router), React 18, TypeScript                            |
+| Auth         | Clerk (`@clerk/nextjs` 4)                                                |
+| Database     | PostgreSQL through Prisma 5 (`relationMode = "prisma"`)                  |
+| Payments     | Stripe (`stripe` 14, API version `2023-10-16`)                           |
+| Images       | Cloudinary upload widget (`next-cloudinary`), rendered with `next/image` |
+| UI           | Tailwind CSS, shadcn/ui, Radix UI, lucide-react, cmdk                    |
+| Forms        | react-hook-form with zod                                                 |
+| Tables       | TanStack Table                                                           |
+| Client state | Zustand (create-store modal)                                             |
+| Charts       | Recharts                                                                 |
+| Other        | axios, date-fns, react-toastify                                          |
 
 ### Data model
 
 Defined in `prisma/schema.prisma`. All IDs are UUIDs, and every model has `created_at` and `updated_at`.
 
-| Model | Key fields | Relations |
-| --- | --- | --- |
-| `Store` | `name`, `user_id` (Clerk user ID) | has many billboards, categories, sizes, colors, products, orders |
-| `Billboard` | `label`, `image_url` | belongs to a store, has many categories |
-| `Category` | `name` | belongs to a store and a billboard, has many products |
-| `Size` | `name`, `value` | belongs to a store, has many products |
-| `Color` | `name`, `value` (hex) | belongs to a store, has many products |
-| `Product` | `name`, `price` (integer), `is_featured`, `is_archived` | belongs to a store, a category, a size and a color, has many images and order items |
-| `Image` | `url` | belongs to a product (deleted with it) |
-| `Order` | `is_paid`, `phone`, `address` | belongs to a store, has many order items |
-| `OrderItems` | none beyond the keys | joins an order to a product |
+| Model        | Key fields                                              | Relations                                                                           |
+| ------------ | ------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `Store`      | `name`, `user_id` (Clerk user ID)                       | has many billboards, categories, sizes, colors, products, orders                    |
+| `Billboard`  | `label`, `image_url`                                    | belongs to a store, has many categories                                             |
+| `Category`   | `name`                                                  | belongs to a store and a billboard, has many products                               |
+| `Size`       | `name`, `value`                                         | belongs to a store, has many products                                               |
+| `Color`      | `name`, `value` (hex)                                   | belongs to a store, has many products                                               |
+| `Product`    | `name`, `price` (integer), `is_featured`, `is_archived` | belongs to a store, a category, a size and a color, has many images and order items |
+| `Image`      | `url`                                                   | belongs to a product (deleted with it)                                              |
+| `Order`      | `is_paid`, `phone`, `address`                           | belongs to a store, has many order items                                            |
+| `OrderItems` | none beyond the keys                                    | joins an order to a product                                                         |
 
 ### API routes
 
 `middleware.ts` makes the catalog, checkout and webhook paths public, so the storefront calls them without signing in. The write handlers check the Clerk session and store ownership themselves.
 
-| Route | Public | Signed-in writes | Notes |
-| --- | --- | --- | --- |
-| `/api/stores` | | POST | Body: `name` |
-| `/api/stores/{storeId}` | | PATCH, DELETE | PATCH body: `name` |
-| `/api/{storeId}/billboards[/{billboardId}]` | GET | POST, PATCH, DELETE | Body: `label`, `image_url` |
-| `/api/{storeId}/categories[/{categoryId}]` | GET | POST, PATCH, DELETE | Body: `name`, `billboardId`. GET by ID includes the billboard |
-| `/api/{storeId}/sizes[/{sizeId}]` | GET | POST, PATCH, DELETE | Body: `name`, `value` |
-| `/api/{storeId}/colors[/{colorId}]` | GET | POST, PATCH, DELETE | Body: `name`, `value` |
-| `/api/{storeId}/products[/{productId}]` | GET | POST, PATCH, DELETE | Body: `name`, `price`, `categoryId`, `sizeId`, `colorId`, `images`, `isFeatured`, `isArchived`. The list holds non-archived products, newest first, filtered by `categoryId`, `colorId`, `sizeId` and `isFeatured`. GET includes images, category, size and color. PATCH replaces the images |
-| `/api/{storeId}/checkout` | POST, OPTIONS | | Body: `productIds`. Returns `{ url }` for Stripe Checkout. Sends `Access-Control-Allow-Origin: *` |
-| `/api/webhook` | POST | | Verifies the Stripe signature and handles `checkout.session.completed` |
+| Route                                       | Public        | Signed-in writes    | Notes                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------- | ------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/stores`                               |               | POST                | Body: `name`                                                                                                                                                                                                                                                                                 |
+| `/api/stores/{storeId}`                     |               | PATCH, DELETE       | PATCH body: `name`                                                                                                                                                                                                                                                                           |
+| `/api/{storeId}/billboards[/{billboardId}]` | GET           | POST, PATCH, DELETE | Body: `label`, `image_url`                                                                                                                                                                                                                                                                   |
+| `/api/{storeId}/categories[/{categoryId}]`  | GET           | POST, PATCH, DELETE | Body: `name`, `billboardId`. GET by ID includes the billboard                                                                                                                                                                                                                                |
+| `/api/{storeId}/sizes[/{sizeId}]`           | GET           | POST, PATCH, DELETE | Body: `name`, `value`                                                                                                                                                                                                                                                                        |
+| `/api/{storeId}/colors[/{colorId}]`         | GET           | POST, PATCH, DELETE | Body: `name`, `value`                                                                                                                                                                                                                                                                        |
+| `/api/{storeId}/products[/{productId}]`     | GET           | POST, PATCH, DELETE | Body: `name`, `price`, `categoryId`, `sizeId`, `colorId`, `images`, `isFeatured`, `isArchived`. The list holds non-archived products, newest first, filtered by `categoryId`, `colorId`, `sizeId` and `isFeatured`. GET includes images, category, size and color. PATCH replaces the images |
+| `/api/{storeId}/checkout`                   | POST, OPTIONS |                     | Body: `productIds`. Returns `{ url }` for Stripe Checkout. Sends `Access-Control-Allow-Origin: *`                                                                                                                                                                                            |
+| `/api/webhook`                              | POST          |                     | Verifies the Stripe signature and handles `checkout.session.completed`                                                                                                                                                                                                                       |
 
 ### Payment flow
 
@@ -153,18 +153,18 @@ sequenceDiagram
 
 Create a `.env` file in the project root. It is listed in `.gitignore`.
 
-| Variable | Used by | Purpose |
-| --- | --- | --- |
-| `DATABASE_URL` | `prisma/schema.prisma` | PostgreSQL connection string, e.g. `postgresql://storehouse:storehouse@localhost:5432/storehouse` with the included `docker-compose.yml` |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `@clerk/nextjs` | Clerk publishable key |
-| `CLERK_SECRET_KEY` | `@clerk/nextjs` | Clerk secret key |
-| `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | `@clerk/nextjs` | Optional. Set to `/sign-in` to use the app's own sign-in page instead of Clerk's hosted page |
-| `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | `@clerk/nextjs` | Optional. Set to `/sign-up` for the same reason |
-| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | `next-cloudinary` | Cloudinary cloud name for the upload widget |
-| `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET` | `components/ui/image-upload.tsx` | Name of an unsigned upload preset in your Cloudinary account (Settings, Upload, Upload presets) |
-| `STRIPE_API_KEY` | `lib/stripe.ts` | Stripe secret key |
-| `STRIPE_WEBHOOK_SECRET` | `app/api/webhook/route.ts` | Signing secret for verifying webhook events |
-| `FRONTEND_STORE_URL` | `app/api/[storeId]/checkout/route.ts` | Base URL of the storefront, used for the Stripe success and cancel redirects |
+| Variable                               | Used by                               | Purpose                                                                                                                                  |
+| -------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                         | `prisma/schema.prisma`                | PostgreSQL connection string, e.g. `postgresql://storehouse:storehouse@localhost:5432/storehouse` with the included `docker-compose.yml` |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`    | `@clerk/nextjs`                       | Clerk publishable key                                                                                                                    |
+| `CLERK_SECRET_KEY`                     | `@clerk/nextjs`                       | Clerk secret key                                                                                                                         |
+| `NEXT_PUBLIC_CLERK_SIGN_IN_URL`        | `@clerk/nextjs`                       | Optional. Set to `/sign-in` to use the app's own sign-in page instead of Clerk's hosted page                                             |
+| `NEXT_PUBLIC_CLERK_SIGN_UP_URL`        | `@clerk/nextjs`                       | Optional. Set to `/sign-up` for the same reason                                                                                          |
+| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`    | `next-cloudinary`                     | Cloudinary cloud name for the upload widget                                                                                              |
+| `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET` | `components/ui/image-upload.tsx`      | Name of an unsigned upload preset in your Cloudinary account (Settings, Upload, Upload presets)                                          |
+| `STRIPE_API_KEY`                       | `lib/stripe.ts`                       | Stripe secret key                                                                                                                        |
+| `STRIPE_WEBHOOK_SECRET`                | `app/api/webhook/route.ts`            | Signing secret for verifying webhook events                                                                                              |
+| `FRONTEND_STORE_URL`                   | `app/api/[storeId]/checkout/route.ts` | Base URL of the storefront, used for the Stripe success and cancel redirects                                                             |
 
 ### Install and run
 
@@ -204,14 +204,14 @@ npm test
 
 32 tests in 6 files in [`tests/`](tests), run by Vitest in Node. They need no database, Clerk or Stripe account because Prisma, Clerk's `auth()`, the Stripe client and `next/headers` are mocked.
 
-| Suite | What it checks |
-| --- | --- |
-| [`tests/api/products.test.ts`](tests/api/products.test.ts) | Create: 401 when signed out, 400 naming the missing field, 404 for someone else's store, whole-number price and image URLs. List: only products for sale, newest first, with every filter |
-| [`tests/api/checkout.test.ts`](tests/api/checkout.test.ts) | Empty carts are refused, only this store's unarchived products are sold, the unpaid order holds them, and the Stripe session is priced in cents and carries the order ID. CORS headers on every answer |
-| [`tests/api/webhook.test.ts`](tests/api/webhook.test.ts) | A bad signature gets a 400, a completed checkout marks the order paid with address and phone and archives the sold products, other events are ignored |
-| [`tests/api/categories.test.ts`](tests/api/categories.test.ts) | One category comes with its billboard, so the storefront can show the cover |
-| [`tests/actions.test.ts`](tests/actions.test.ts) | Overview figures: revenue from paid orders only, all twelve months in the chart, paid orders as sales, unarchived products as stock |
-| [`tests/product-body.test.ts`](tests/product-body.test.ts) | The shared product validation in [`lib/product-body.ts`](lib/product-body.ts) |
+| Suite                                                          | What it checks                                                                                                                                                                                         |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`tests/api/products.test.ts`](tests/api/products.test.ts)     | Create: 401 when signed out, 400 naming the missing field, 404 for someone else's store, whole-number price and image URLs. List: only products for sale, newest first, with every filter              |
+| [`tests/api/checkout.test.ts`](tests/api/checkout.test.ts)     | Empty carts are refused, only this store's unarchived products are sold, the unpaid order holds them, and the Stripe session is priced in cents and carries the order ID. CORS headers on every answer |
+| [`tests/api/webhook.test.ts`](tests/api/webhook.test.ts)       | A bad signature gets a 400, a completed checkout marks the order paid with address and phone and archives the sold products, other events are ignored                                                  |
+| [`tests/api/categories.test.ts`](tests/api/categories.test.ts) | One category comes with its billboard, so the storefront can show the cover                                                                                                                            |
+| [`tests/actions.test.ts`](tests/actions.test.ts)               | Overview figures: revenue from paid orders only, all twelve months in the chart, paid orders as sales, unarchived products as stock                                                                    |
+| [`tests/product-body.test.ts`](tests/product-body.test.ts)     | The shared product validation in [`lib/product-body.ts`](lib/product-body.ts)                                                                                                                          |
 
 **CI.** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push to `main` and on pull requests: `npm ci`, `npm run lint`, `npm run typecheck` and `npm test` on Node 22. It uses no secrets.
 

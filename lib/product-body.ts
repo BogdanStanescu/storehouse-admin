@@ -9,7 +9,13 @@ export type ProductBody = {
   isArchived: boolean;
 };
 
-const requiredFields = ["name", "price", "categoryId", "colorId", "sizeId"] as const;
+const requiredFields = [
+  "name",
+  "price",
+  "categoryId",
+  "colorId",
+  "sizeId",
+] as const;
 
 // The first required field the request left empty, or undefined when the body
 // is complete. isFeatured and isArchived are optional flags.
@@ -24,5 +30,5 @@ export const findMissingProductField = (body: Partial<ProductBody>) => {
 };
 
 export const isCompleteProductBody = (
-  body: Partial<ProductBody>
+  body: Partial<ProductBody>,
 ): body is ProductBody => !findMissingProductField(body);

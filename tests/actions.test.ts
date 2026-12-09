@@ -48,8 +48,18 @@ describe("dashboard figures", () => {
 
     expect(graph).toHaveLength(12);
     expect(graph.map(({ name }) => name)).toEqual([
-      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
     ]);
     expect(graph[2]).toEqual({ name: "Mar", total: 215 });
     expect(graph[10]).toEqual({ name: "Nov", total: 30 });
