@@ -10,6 +10,8 @@ The back office, REST API and Stripe checkout behind the Storehouse storefront.
 
 [Live admin](https://storehouse-admin-gules.vercel.app) · [Live storefront](https://storehouse-storefront.vercel.app) · [Key decisions](#key-decisions) · [Getting started](#getting-started)
 
+Case study: [bogdanstanescu.com/projects/storehouse](https://bogdanstanescu.com/projects/storehouse) · Built by [Bogdan Stanescu](https://bogdanstanescu.com)
+
 </div>
 
 Storehouse Admin is the back office of Storehouse, a Next.js e-commerce platform. Store owners sign up, run one or more stores, manage the catalog and follow orders and revenue. The same app serves the REST API and the Stripe checkout behind the companion [Storehouse Storefront](https://github.com/BogdanStanescu/storehouse-storefront), which has no database of its own.
