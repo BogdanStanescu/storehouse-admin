@@ -10,7 +10,7 @@ The back office, REST API and Stripe checkout behind the Storehouse storefront.
 
 [Live admin](https://storehouse-admin-gules.vercel.app) · [Live storefront](https://storehouse-storefront.vercel.app) · [Key decisions](#key-decisions) · [Getting started](#getting-started)
 
-Case study: [bogdanstanescu.com/projects/storehouse](https://bogdanstanescu.com/projects/storehouse) · Built by [Bogdan Stanescu](https://bogdanstanescu.com)
+Case study: [bogdanstanescu.com/projects/storehouse](https://bogdanstanescu.com/projects/storehouse) · Crafted with ❤️ by [Bogdan Stanescu](https://bogdanstanescu.com)
 
 </div>
 
