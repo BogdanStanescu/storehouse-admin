@@ -7,7 +7,11 @@ const Footer = () => {
     <footer className="w-full bg-white border-t absolute bottom-0">
       <div className="mx-auto py-10">
         <p className="text-center text-xs text-black">
-          Built by{" "}
+          Crafted with{" "}
+          <span role="img" aria-label="love">
+            ❤️
+          </span>{" "}
+          by{" "}
           <a
             href={PORTFOLIO_URL}
             target="_blank"
